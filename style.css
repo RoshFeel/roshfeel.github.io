@@ -86,6 +86,9 @@ nav a, .nav-link {
     transition: all 0.3s ease;
     font-weight: bold;
     font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 nav a:hover, nav a.active, .nav-link:hover, .nav-link.active {
@@ -95,7 +98,7 @@ nav a:hover, nav a.active, .nav-link:hover, .nav-link.active {
 
 .shop-btn {
     background: #000;
-    padding: 8px 18px;
+    padding: 6px 12px;
     border: 1px solid var(--primary-red);
     border-radius: 4px;
     box-shadow: inset 0 0 8px rgba(255, 0, 60, 0.5);
@@ -103,12 +106,38 @@ nav a:hover, nav a.active, .nav-link:hover, .nav-link.active {
     color: #fff;
     font-family: 'Orbitron', sans-serif;
     font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
 }
 
 .shop-btn:hover {
     background: var(--primary-red);
     color: #000 !important;
     box-shadow: 0 0 20px var(--primary-red);
+}
+
+/* Íconos de navegación (assets/inicio.png, videos.png, contacto.png, redchy.png) */
+.nav-icon {
+    width: 34px;
+    height: 34px;
+    display: block;
+    object-fit: contain;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.nav-icon-server {
+    width: 36px;
+    height: 36px;
+}
+
+.navbar a:hover .nav-icon,
+.navbar a.active .nav-icon,
+nav a:hover .nav-icon,
+nav a.active .nav-icon {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 0 8px rgba(255, 0, 60, 0.8));
 }
 
 .container {
@@ -166,11 +195,11 @@ nav a:hover, nav a.active, .nav-link:hover, .nav-link.active {
 
 .hub-grid {
     display: flex;
-    justify-content: center; 
+    justify-content: center;
     align-items: center;
-    gap: 15px;             
-    margin-top: 30px;      
-    flex-wrap: wrap;       
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
 }
 
 .hub-card {
@@ -213,15 +242,74 @@ nav a:hover, nav a.active, .nav-link:hover, .nav-link.active {
     nav, .navbar {
         justify-content: center;
         flex-wrap: wrap;
-        gap: 15px;
+        gap: 16px;
+    }
+    .nav-icon {
+        width: 30px;
+        height: 30px;
+    }
+    .nav-icon-server {
+        width: 32px;
+        height: 32px;
     }
 }
 
-/* --- FORMULARIO DE CONTACTO --- */
+/* --- FORMULARIO Y SECCIÓN DE CONTACTO --- */
 .contact-container {
-    max-width: 600px;
+    max-width: 1000px;
     margin: 40px auto;
     padding: 20px;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.contact-col {
+    text-align: left;
+}
+
+.contact-list {
+    list-style: none;
+    margin: 25px 0 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.contact-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    color: #ff3366;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.95rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.contact-list a i {
+    width: 28px;
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+.contact-list a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px var(--primary-red);
+    transform: translateX(4px);
+}
+
+@media (max-width: 768px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
 }
 
 .roshfeel-form {
@@ -244,7 +332,7 @@ nav a:hover, nav a.active, .nav-link:hover, .nav-link.active {
     color: #ffcccc;
 }
 
-.form-group input, 
+.form-group input,
 .form-group textarea {
     padding: 12px;
     background: rgba(5, 5, 5, 0.9);
@@ -256,12 +344,12 @@ nav a:hover, nav a.active, .nav-link:hover, .nav-link.active {
     transition: all 0.3s ease;
 }
 
-.form-group input::placeholder, 
+.form-group input::placeholder,
 .form-group textarea::placeholder {
     color: rgba(255, 255, 255, 0.4);
 }
 
-.form-group input:focus, 
+.form-group input:focus,
 .form-group textarea:focus {
     outline: none;
     border-color: var(--primary-red);
@@ -340,62 +428,8 @@ nav a:hover, nav a.active, .nav-link:hover, .nav-link.active {
     color: var(--primary-red);
     font-family: 'Orbitron', sans-serif;
 }
-/* Pegar al FINAL de style.css */
-.contact-container {
-    max-width: 1000px;
-}
 
-.contact-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-    align-items: start;
-}
-
-.contact-col {
-    text-align: left;
-}
-
-.contact-list {
-    list-style: none;
-    margin: 25px 0 0 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.contact-list a {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    color: #ff3366;
-    text-decoration: none;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.95rem;
-    font-weight: bold;
-    letter-spacing: 1px;
-    transition: all 0.3s ease;
-}
-
-.contact-list a i {
-    width: 28px;
-    text-align: center;
-    font-size: 1.5rem;
-}
-
-.contact-list a:hover {
-    color: #ffffff;
-    text-shadow: 0 0 10px var(--primary-red);
-    transform: translateX(4px);
-}
-
-@media (max-width: 768px) {
-    .contact-layout {
-        grid-template-columns: 1fr;
-    }
-}
-/* --- VIDEOS: pegar al FINAL de style.css --- */
+/* --- VIDEOS --- */
 .video-frame {
     position: relative;
     padding-bottom: 56.25%;
@@ -444,7 +478,8 @@ nav a:hover, nav a.active, .nav-link:hover, .nav-link.active {
     color: #000;
     box-shadow: 0 0 20px var(--primary-red);
 }
-/* --- PÁGINA 404: pegar al FINAL de style.css --- */
+
+/* --- PÁGINA 404 --- */
 .error-hero {
     padding: 60px 20px;
 }
@@ -465,35 +500,4 @@ nav a:hover, nav a.active, .nav-link:hover, .nav-link.active {
     .error-code {
         font-size: 3.5rem;
     }
-}
-.navbar {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-
-.navbar .nav-link,
-.navbar .shop-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.nav-icon {
-    width: 22px;
-    height: 22px;
-    display: block;
-    object-fit: contain;
-    transition: transform 0.2s ease, filter 0.2s ease;
-}
-
-.nav-icon-server {
-    width: 24px;
-    height: 24px;
-}
-
-.navbar a:hover .nav-icon,
-.navbar a.active .nav-icon {
-    transform: translateY(-2px);
-    filter: drop-shadow(0 0 8px rgba(255, 30, 56, 0.75));
 }
